@@ -10,17 +10,29 @@ author_profile: true
   Comments and corrections are welcome!
 </p>
 
-{% assign notes = site.static_files | sort: "path" %}
+{% for note in site.data.notes %}
 
-<ul>
-  {% for file in notes %}
-    {% assign ext = file.extname | downcase %}
-    {% if file.path contains 'files/notes/' and ext == '.pdf' %}
-      <li>
-        <a href="{{ file.path | relative_url | escape }}" target="_blank">
-          {{ file.basename | replace: "_", " " | escape }}
-        </a>
-      </li>
-    {% endif %}
-  {% endfor %}
-</ul>
+  <div class="archive__item">
+
+    <h2 class="archive__item-title">
+      {{ note.title | escape }}
+    </h2>
+
+    {{ note.description | markdownify }}
+
+    <p>
+      <a href="{{ note.file | prepend: '/files/notes/' | relative_url | escape }}"
+         target="_blank"
+         rel="noopener">
+        <i class="fas fa-file-pdf" aria-hidden="true"></i>
+        PDF
+      </a>
+    </p>
+
+  </div>
+
+  {% unless forloop.last %}
+    <hr>
+  {% endunless %}
+
+{% endfor %}
