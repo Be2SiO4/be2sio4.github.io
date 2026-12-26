@@ -2,3 +2,4 @@
   description: >-
     We give a detailed account of how OpenAI [Ope26] constructed a torsion-free hyperbolic group that is not residually finite. The group is the fundamental group of a finite Euclidean triangle complex built from the incidence geometry of punctured affine lines over a finite field. Using the left regular representations of finite quotients, we obtain a rank obstruction that is uniform in the order of the quotient. It forces a nonidentity element to lie in the finite residual. To establish hyperbolicity, we pass to the universal cover and apply the angular Gauss–Bonnet formula to reduced planar diagrams.
   file: "NonResFinite.pdf"
+  updated: "2026-12-26"
