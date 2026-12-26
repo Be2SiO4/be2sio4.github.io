@@ -18,6 +18,12 @@ author_profile: true
       {{ note.title | escape }}
     </h2>
 
+    {% if note.updated %}
+      <p class="page__meta" style="margin-top: 0;">
+        Last updated: {{ note.updated | date: "%B %d, %Y" }}
+      </p>
+    {% endif %}
+
     {{ note.description | markdownify }}
 
     <p>
